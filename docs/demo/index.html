@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>slo-budget demo</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem;max-width:900px}
+.badge{display:inline-block;padding:0.25rem 0.75rem;border-radius:9999px;color:#fff;background:#dc2626}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{border:1px solid #d1d5db;padding:0.5rem;text-align:left}
+th{background:#f3f4f6}
+</style>
+</head>
+<body>
+<h1>slo-budget demo</h1>
+<p>This page shows a real report generated from the deterministic sample dataset (<code>slobudget sample</code> then <code>slobudget analyze</code>).</p>
+<p><span class="badge">BREACHED</span></p>
+<p>Sample run result: SLI 99.72%, budget breached, 1 violation episode, page-fast 4 episodes, page-slow 4 episodes, ticket 4 episodes.</p>
+<h2>Rules</h2>
+<table>
+<tr><th>Rule</th><th>Severity</th><th>Burn</th><th>Threshold</th><th>Episodes</th></tr>
+<tr><td>page-fast</td><td>page</td><td>14.4</td><td>0.0144</td><td>4</td></tr>
+<tr><td>page-slow</td><td>page</td><td>6</td><td>0.006</td><td>4</td></tr>
+<tr><td>ticket</td><td>ticket</td><td>1</td><td>0.001</td><td>4</td></tr>
+</table>
+<p>Regenerate locally with <code>make demo</code>.</p>
+</body>
+</html>

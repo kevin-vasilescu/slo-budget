@@ -46,7 +46,7 @@ def analyze(
     top: int = typer.Option(10, help="Top episodes to show."),
     fail_on_breach: bool = typer.Option(False, help="Exit 3 when the SLO is breached."),
     fail_on_firing: bool = typer.Option(False, help="Exit 4 when any rule is firing."),
-    format: str = typer.Option("md", help="Report format: md, json, or csv."),
+    format: str = typer.Option("md", help="Report format: md, json, html, csv."),
     out: Optional[Path] = typer.Option(None, help="Write the full report to this path."),
 ):
     """Analyze an events CSV and print an SLO report."""
@@ -69,7 +69,12 @@ def analyze(
     typer.echo()
     typer.echo(result.to_markdown())
     if out:
-        text = result.to_json() if format == "json" else result.to_markdown()
+        if format == "json":
+            text = result.to_json()
+        elif format == "html":
+            text = result.to_html()
+        else:
+            text = result.to_markdown()
         out.write_text(text, encoding="utf-8")
     if fail_on_breach and result.status == "BREACHED":
         raise typer.Exit(3)
